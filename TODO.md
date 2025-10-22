@@ -1,0 +1,1 @@
+- [x] Fix import path in src/App.js from "./components/UserCard" to "./component/UserCard"
