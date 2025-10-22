@@ -1,15 +1,23 @@
-import React from "react";
-import { blogData } from "./data/blog";
-import Header from "./components/Header";
-import About from "./components/About";
-import ArticleList from "./components/ArticleList";
+import React, { useState } from "react";
+import { groceryItems } from "./data/grocery";
+import ShoppingList from "./components/ShoppingList";
 
 function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
+  const handleToggleDarkMode = () => {
+    setDarkMode(!darkMode);
+  };
+
   return (
-    <div>
-      <Header name={blogData.name} />
-      <About image={blogData.image} about={blogData.about} />
-      <ArticleList posts={blogData.posts} />
+    <div className={`App ${darkMode ? "dark" : "light"}`}>
+      <header>
+        <h2>Shopster</h2>
+        <button onClick={handleToggleDarkMode}>
+          {darkMode ? "Light Mode" : "Dark Mode"}
+        </button>
+      </header>
+      <ShoppingList items={groceryItems} />
     </div>
   );
 }
