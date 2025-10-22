@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Item from "./Item";
+import Filter from "./Filter";
 
 function ShoppingList({ items }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -14,15 +15,7 @@ function ShoppingList({ items }) {
 
   return (
     <div className="ShoppingList">
-      <div className="Filter">
-        <select name="filter" onChange={handleCategoryChange}>
-          <option value="All">Filter by category</option>
-          <option value="Fruits">Fruits</option>
-          <option value="Vegetables">Vegetables</option>
-          <option value="Dairy">Dairy</option>
-          <option value="Bakery">Bakery</option>
-        </select>
-      </div>
+      <Filter selectedCategory={selectedCategory} onCategoryChange={handleCategoryChange} />
       <ul className="Items">
         {filteredItems.map((item) => (
           <Item

@@ -1,9 +1,12 @@
 import React from "react";
 
-function Header({ name }) {
+function Header({ onDarkModeClick, darkMode }) {
   return (
     <header>
-      <h1>{name}</h1>
+      <h2>Shopster</h2>
+      <button onClick={onDarkModeClick}>
+        {darkMode ? "Light Mode" : "Dark Mode"}
+      </button>
     </header>
   );
 }
